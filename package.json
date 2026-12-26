@@ -1,0 +1,44 @@
+{
+  "name": "@yang-dongxu/pi-blacklist-guard",
+  "version": "0.1.0",
+  "description": "Zero-prompt deny-only blacklist guard for Pi: blocks sensitive paths and dangerous bash commands with last-match-wins wildcards, symlink resolution, and shell command/wrapper analysis.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "pi",
+    "pi-package",
+    "pi-extension",
+    "security",
+    "blacklist",
+    "permissions"
+  ],
+  "files": [
+    "index.ts",
+    "guard.ts",
+    "bash-analyzer.ts",
+    "path-utils.ts",
+    "wildcard.ts",
+    "config.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test guard.test.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yang-dongxu/pi-blacklist-guard.git"
+  },
+  "homepage": "https://github.com/yang-dongxu/pi-blacklist-guard#readme",
+  "bugs": {
+    "url": "https://github.com/yang-dongxu/pi-blacklist-guard/issues"
+  }
+}

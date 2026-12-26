@@ -1,0 +1,80 @@
+{
+  "enabled": true,
+  "path": {
+    "*": "allow",
+    "*.env": {
+      "action": "deny",
+      "reason": "Environment files may contain secrets. Ask the user to provide the required value instead."
+    },
+    "*.env.*": {
+      "action": "deny",
+      "reason": "Environment files may contain secrets. Ask the user to provide the required value instead."
+    },
+    "*.env.example": "allow",
+    "~/.ssh/*": {
+      "action": "deny",
+      "reason": "SSH keys and configuration are private user credentials."
+    },
+    "~/.gnupg/*": {
+      "action": "deny",
+      "reason": "GPG material is private user credential data."
+    },
+    "~/.aws/*": {
+      "action": "deny",
+      "reason": "AWS configuration may contain credentials."
+    },
+    "~/.kube/*": {
+      "action": "deny",
+      "reason": "Kubernetes configuration may contain cluster credentials."
+    },
+    "~/.netrc": "deny",
+    "~/.npmrc": "deny",
+    "~/.pypirc": "deny",
+    "~/.git-credentials": "deny",
+    "~/.docker/config.json": "deny",
+    "~/.pi/agent/auth.json": {
+      "action": "deny",
+      "reason": "Pi authentication data must not be accessed by the agent."
+    }
+  },
+  "bash": {
+    "*": "allow",
+    "sudo *": {
+      "action": "deny",
+      "reason": "The agent must not elevate privileges."
+    },
+    "doas *": {
+      "action": "deny",
+      "reason": "The agent must not elevate privileges."
+    },
+    "rm -rf *": {
+      "action": "deny",
+      "reason": "Recursive forced deletion is irreversible. Use a narrower, reviewable operation."
+    },
+    "rm -fr *": {
+      "action": "deny",
+      "reason": "Recursive forced deletion is irreversible. Use a narrower, reviewable operation."
+    },
+    "git reset --hard *": {
+      "action": "deny",
+      "reason": "Hard reset can destroy uncommitted work."
+    },
+    "git clean *": {
+      "action": "deny",
+      "reason": "Git clean can irreversibly delete untracked work."
+    },
+    "git push --force *": {
+      "action": "deny",
+      "reason": "Force-pushing can overwrite shared history."
+    },
+    "git push -f *": {
+      "action": "deny",
+      "reason": "Force-pushing can overwrite shared history."
+    },
+    "mkfs *": "deny",
+    "dd *": "deny",
+    "shutdown *": "deny",
+    "reboot *": "deny",
+    "poweroff *": "deny"
+  }
+}
